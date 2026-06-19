@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爱游戏 · 知识库导览</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+      background: linear-gradient(145deg, #fde9e0 0%, #fbd7c4 35%, #f5c6b0 70%, #efb8a0 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      line-height: 1.6;
+      color: #3e2c22;
+    }
+
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* 卡片体系：暖白主卡 */
+    .card {
+      background: #fffcf8;
+      border-radius: 28px;
+      box-shadow: 0 10px 30px rgba(160, 100, 70, 0.12), 0 4px 12px rgba(180, 120, 80, 0.08);
+      padding: 2.2rem 2.4rem;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card + .card {
+      margin-top: 1.8rem;
+    }
+
+    /* 标题体系 */
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: #4b3327;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #563d2f;
+      margin-bottom: 1.2rem;
+      border-left: 5px solid #e1b097;
+      padding-left: 1rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #634b3b;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #3e2c22;
+    }
+
+    a {
+      color: #b46f4e;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1.5px solid rgba(180, 111, 78, 0.3);
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    a:hover {
+      color: #8f583a;
+      border-bottom-color: #8f583a;
+    }
+
+    .btn-link {
+      display: inline-block;
+      background: #fffcf8;
+      border: 1.5px solid #dbb6a4;
+      border-radius: 40px;
+      padding: 0.5rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #5d4033;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      border-bottom: none;
+      margin-right: 0.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .btn-link:hover {
+      background: #f2e3da;
+      border-color: #c2947c;
+      box-shadow: 0 3px 8px rgba(160, 100, 70, 0.08);
+      color: #4a342a;
+    }
+
+    /* 目录网格 */
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin: 1.8rem 0 1rem;
+    }
+
+    .dir-card {
+      background: #f5e9e1;
+      border-radius: 24px;
+      padding: 1.2rem 1rem 1rem;
+      text-align: center;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .dir-card .emoji-icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .dir-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .dir-card p {
+      font-size: 0.85rem;
+      color: #6e5544;
+      margin-bottom: 0;
+    }
+
+    .dir-card:hover {
+      background: #f0ddd2;
+    }
+
+    /* 特色标记列表 */
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.2rem;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 1.3rem;
+      font-size: 0.98rem;
+    }
+
+    .feature-list li::before {
+      content: "·";
+      position: absolute;
+      left: 0;
+      color: #b77c62;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* 提示区域 */
+    .tip-area {
+      background: #f6ede7;
+      border-radius: 20px;
+      padding: 1.2rem 1.6rem;
+      margin: 1.4rem 0 0.2rem;
+    }
+
+    .tip-area p {
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    .tip-area strong {
+      color: #7d5c49;
+    }
+
+    /* 相关信息 */
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.6rem;
+      margin: 1rem 0 0.2rem;
+    }
+
+    .info-tag {
+      background: #f3e4db;
+      border-radius: 40px;
+      padding: 0.3rem 1.2rem;
+      font-size: 0.88rem;
+      color: #5d4235;
+    }
+
+    /* FAQ 摘要 */
+    .faq-item {
+      border-bottom: 1px dashed #e7d3c8;
+      padding: 0.9rem 0;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      color: #4d362a;
+      margin-bottom: 0.3rem;
+    }
+
+    .faq-a {
+      font-size: 0.93rem;
+      color: #604a3c;
+      padding-left: 1.2rem;
+    }
+
+    /* 页脚 */
+    .footer-note {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      color: #7f6051;
+      border-top: 1px solid #edcfbe;
+      padding-top: 1.6rem;
+    }
+
+    /* 响应式 */
+    @media (max-width: 640px) {
+      body {
+        padding: 1.2rem 0.8rem;
+      }
+      .card {
+        padding: 1.6rem 1.2rem;
+        border-radius: 24px;
+      }
+      h1 {
+        font-size: 1.9rem;
+      }
+      h2 {
+        font-size: 1.35rem;
+      }
+      .dir-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO 卡片 -->
+  <div class="card" style="padding-bottom: 1.8rem;">
+    <h1>爱游戏 · 站点知识库</h1>
+    <p style="font-size: 1.12rem; max-width: 680px;">
+      如果你第一次接触 <a href="https://portalapp-i-game.com.cn">爱游戏</a>，可能会好奇这个平台到底是什么、能做什么。
+      下面这份导览整理了它的主要功能、适用场景以及一些常见问题，帮你快速判断是否值得深入。
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; margin-top: 0.8rem;">
+      <span class="btn-link">平台概览</span>
+      <span class="btn-link">功能模块</span>
+      <span class="btn-link">使用提示</span>
+      <span class="btn-link">常见疑问</span>
+    </div>
+  </div>
+
+  <!-- 目录感布局：知识库入口卡片 -->
+  <div class="card">
+    <h2>📂 知识库目录</h2>
+    <div class="dir-grid">
+      <div class="dir-card">
+        <span class="emoji-icon">🎮</span>
+        <h3>平台简介</h3>
+        <p>爱游戏的定位与核心服务</p>
+      </div>
+      <div class="dir-card">
+        <span class="emoji-icon">⚙️</span>
+        <h3>功能特点</h3>
+        <p>账号、管理、内容聚合</p>
+      </div>
+      <div class="dir-card">
+        <span class="emoji-icon">🧩</span>
+        <h3>适用场景</h3>
+        <p>玩家、运营、内容创作者</p>
+      </div>
+      <div class="dir-card">
+        <span class="emoji-icon">❓</span>
+        <h3>FAQ 摘要</h3>
+        <p>常见疑问快速解答</p>
+      </div>
+    </div>
+
+    <!-- 说明区：平台简介 -->
+    <h3 style="margin-top: 1.8rem;">🎯 平台简介</h3>
+    <p>
+      <a href="https://portalapp-i-game.com.cn">爱游戏</a> 是一个面向游戏玩家与相关从业者的门户型应用。
+      它整合了游戏库管理、社区互动以及工具集成等能力，适合需要集中管理多个游戏账号、关注游戏动态或参与轻度社群讨论的用户。
+      整个界面以实用为主，没有复杂的装饰，并且持续更新内容模块。
+    </p>
+
+    <!-- 特点区 -->
+    <h3 style="margin-top: 1.6rem;">✨ 主要特点</h3>
+    <ul class="feature-list">
+      <li>支持多平台游戏账号关联与快速切换</li>
+      <li>内置消息通知与活动日历</li>
+      <li>提供游戏数据统计与成就概览</li>
+      <li>集成官方资讯与社区精选</li>
+      <li>轻量级设计，无需高配设备</li>
+    </ul>
+
+    <!-- 场景区 -->
+    <h3 style="margin-top: 1.6rem;">📍 典型使用场景</h3>
+    <p>
+      如果你是单机或网游爱好者，可以通过 <a href="https://portalapp-i-game.com.cn">爱游戏</a> 在一个界面里查看不同平台的游戏进度；
+      如果你是小型游戏社群的管理者，可以借助其公告与活动功能快速同步信息；
+      内容创作者也可以利用聚合信息流获取灵感。总之，它更像一个「游戏生活的中转站」。
+    </p>
+  </div>
+
+  <!-- 提示区卡片 -->
+  <div class="card">
+    <h2>💡 使用提示</h2>
+    <div class="tip-area">
+      <p><strong>初次使用：</strong> 建议先完成基础账号绑定，然后浏览「探索」栏目，了解目前支持哪些游戏与功能模块。</p>
+      <p><strong>保持更新：</strong> 爱游戏的功能列表会不定期扩展，部分模块需要登录后才能完整使用。</p>
+      <p><strong>隐私提醒：</strong> 关联第三方账号时注意授权范围，平台不会主动收集非必要数据。</p>
+    </div>
+  </div>
+
+  <!-- 相关信息区 + FAQ 摘要合并卡片 -->
+  <div class="card">
+    <h2>📎 相关信息与 FAQ 摘要</h2>
+    <div class="info-row">
+      <span class="info-tag">支持 iOS / Android</span>
+      <span class="info-tag">中文界面</span>
+      <span class="info-tag">免费注册</span>
+      <span class="info-tag">社区公约</span>
+      <span class="info-tag">帮助中心</span>
+    </div>
+
+    <div style="margin-top: 1.6rem;">
+      <div class="faq-item">
+        <div class="faq-q">问：爱游戏需要付费吗？</div>
+        <div class="faq-a">基础功能免费，部分增值服务（如高级统计、去广告）可选择内购。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">问：能否同时在电脑与手机上使用？</div>
+        <div class="faq-a">可以。登录同一账号后数据同步，但目前桌面端为网页版，移动端有原生应用。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">问：绑定 Steam / Xbox 账号安全吗？</div>
+        <div class="faq-a">采用官方 OAuth 授权，不会保存密码，且可以随时解除关联。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">问：在哪里反馈问题或建议？</div>
+        <div class="faq-a">在「设置 — 意见反馈」中提交，或者通过社区板块发帖。</div>
+      </div>
+    </div>
+
+    <p style="margin-top: 1.2rem; font-size: 0.93rem; color: #6b5142;">
+      以上摘要基于 <a href="https://portalapp-i-game.com.cn">爱游戏</a> 现行版本整理，具体功能以实际页面为准。
+    </p>
+  </div>
+
+  <!-- 结尾 -->
+  <div class="footer-note">
+    爱游戏 · 知识库导览 &nbsp;|&nbsp; 内容仅供参考，不构成任何承诺
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://whaladmay12.github.io/portalapp-i-game-com-cn/sitemap.xml
