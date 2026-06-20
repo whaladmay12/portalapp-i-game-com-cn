@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>pg模拟器 · 信息参考卡片</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f4f9fc;
+      color: #1a2e3b;
+      line-height: 1.6;
+      padding: 2rem 1.2rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* 主视觉 — 网格渐变背景 + 标题区 */
+    .hero {
+      background: linear-gradient(145deg, #d2e9ed 0%, #b5d7de 100%);
+      border-radius: 32px;
+      padding: 2.8rem 2rem;
+      margin-bottom: 2.8rem;
+      box-shadow: 0 8px 20px rgba(30, 80, 90, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(50, 120, 130, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(50, 120, 130, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #0b3a44;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #1f4c58;
+      max-width: 680px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 卡片通用设计 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.8rem 1.6rem;
+      box-shadow: 0 4px 12px rgba(30, 70, 80, 0.06);
+      border: 1px solid rgba(130, 190, 200, 0.2);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(30, 100, 110, 0.10);
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #0b5a66;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card h2::before {
+      content: "◇";
+      font-size: 1.6rem;
+      color: #3d9caa;
+      line-height: 1;
+    }
+
+    .card p, .card li {
+      font-size: 0.98rem;
+      color: #254c56;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card li {
+      padding: 0.35rem 0 0.35rem 1.2rem;
+      position: relative;
+    }
+
+    .card li::before {
+      content: "•";
+      color: #3d9caa;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* 场景卡片 — 蓝绿色点缀边框 */
+    .card-scene {
+      border-left: 5px solid #3d9caa;
+      background: #fafdfe;
+    }
+
+    /* 自然链接段落（内嵌 a 标签） */
+    .link-paragraph {
+      background: white;
+      border-radius: 24px;
+      padding: 1.8rem 1.6rem;
+      border: 1px solid rgba(90, 170, 180, 0.25);
+      box-shadow: 0 2px 8px rgba(20, 80, 90, 0.04);
+      margin-bottom: 1.8rem;
+    }
+
+    .link-paragraph p {
+      font-size: 1rem;
+      color: #1a3e48;
+      margin-bottom: 0.6rem;
+    }
+
+    .link-paragraph p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: #116b7a;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(50, 140, 150, 0.3);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    a:hover {
+      color: #0a4d58;
+      border-bottom-color: #0a4d58;
+    }
+
+    /* FAQ 摘要 */
+    .faq-mini {
+      background: white;
+      border-radius: 24px;
+      padding: 1.6rem 1.6rem 1.8rem;
+      border: 1px solid rgba(130, 190, 200, 0.2);
+      margin-bottom: 2rem;
+    }
+
+    .faq-mini h3 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #085a66;
+      margin-bottom: 0.2rem;
+    }
+
+    .faq-item {
+      margin-top: 1.2rem;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-weight: 500;
+      color: #054b56;
+      margin-bottom: 0.15rem;
+    }
+
+    .faq-item p {
+      color: #2b5a63;
+      font-size: 0.95rem;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid rgba(60, 130, 140, 0.12);
+      margin: 1.6rem 0;
+    }
+
+    /* 移动端响应式 */
+    @media (min-width: 600px) {
+      body {
+        padding: 2.8rem 2rem;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero {
+        padding: 3.4rem 2.8rem;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .card-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .container {
+        padding: 0 0.5rem;
+      }
+    }
+
+    /* 小间距微调 */
+    .mt-1 { margin-top: 0.6rem; }
+    .mb-1 { margin-bottom: 0.6rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- hero 主视觉 + 网格背景 -->
+    <div class="hero">
+      <h1>pg模拟器 · 信息卡片</h1>
+      <p>日常对照、查询与延伸阅读 —— 围绕 pg模拟器 整理的知识型参考页，从用途到适配人群，力求清晰可查。</p>
+    </div>
+
+    <!-- 用途卡片 三列网格 -->
+    <div class="card-grid">
+      <div class="card card-scene">
+        <h2>日常查询用途</h2>
+        <p>当你需要快速回顾或比对 pg模拟器 的基本功能、参数范围或常见设定时，卡片式归纳比碎片笔记更易翻阅。适合放在书签栏作为轻量参考。</p>
+      </div>
+      <div class="card card-scene">
+        <h2>对照与筛选</h2>
+        <p>不同版本或场景下，pg模拟器 的配置偏好可能有所差异。这里列出几类常用方向，方便你根据自身需求做初步对应。</p>
+        <ul>
+          <li>功能范围检查</li>
+          <li>适用环境概览</li>
+          <li>常见限制提醒</li>
+        </ul>
+      </div>
+      <div class="card card-scene">
+        <h2>延伸阅读索引</h2>
+        <p>从单一工具延伸到周边概念，了解 pg模拟器 在哪些讨论中常被提及，以及可以关联哪些技术话题继续深入。</p>
+      </div>
+    </div>
+
+    <!-- 适合人群 + 自然链接段落（融合卡片） -->
+    <div class="card-grid">
+      <div class="card">
+        <h2>适合人群</h2>
+        <ul>
+          <li>需要快速了解 pg模拟器 基本面貌的新用户</li>
+          <li>希望整理或对比相关信息的轻度研究者</li>
+          <li>日常查阅术语、参数或使用边界的爱好者</li>
+          <li>对模拟类工具保持关注的技术读者</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>信息特点</h2>
+        <ul>
+          <li>侧重知识组织而非使用教程</li>
+          <li>内容保持中立、克制，不夸大适用范围</li>
+          <li>卡片之间彼此独立，方便单点查阅</li>
+          <li>移动端友好，阅读节奏舒缓</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 自然链接段落：将 pg模拟器 嵌入句子 -->
+    <div class="link-paragraph">
+      <p>如果你正在寻找相关工具的介绍或起点，不妨将 <a href="https://site-pgemu.com">pg模拟器</a> 加入你的书签栏。这个页面本身也是从日常查询和对照阅读出发，围绕同一个主题整理的信息卡片集。无论是快速浏览还是留作备忘，都希望它能在你需要时提供一点帮助。</p>
+      <p style="margin-top:0.8rem;">另外，不少讨论区的用户会把 pg模拟器 与其他模拟方案对比，而我们的卡片尝试从另一个角度切入——先理清用途与适合人群，再谈具体配置或场景。你会发现，当信息被按卡片拆解后，后续的延伸阅读会更有方向感。</p>
+    </div>
+
+    <!-- FAQ 摘要（简洁版） -->
+    <div class="faq-mini">
+      <h3>❖ 常见简问简答</h3>
+      <div class="faq-item">
+        <strong>▸ pg模拟器 主要侧重什么方向？</strong>
+        <p>从日常查询与知识对照出发，卡片形式呈现功能、适用场景及注意事项。不代替官方文档，但可以作为快速索引。</p>
+      </div>
+      <div class="faq-item">
+        <strong>▸ 这里的内容会频繁更新吗？</strong>
+        <p>本页属于介绍型卡片，内容相对稳定。如果需要最新变动或详细日志，建议直接查阅对应项目页或社区。</p>
+      </div>
+      <div class="faq-item">
+        <strong>▸ 页面中的链接指向哪里？</strong>
+        <p>文中提到的 <a href="https://site-pgemu.com">pg模拟器</a> 链接是该工具的主站，卡片内容基于公开信息整理。</p>
+      </div>
+    </div>
+
+    <!-- 底部装饰线，无多余文字 -->
+    <hr>
+    <p style="text-align:center; font-size:0.85rem; color:#5c8893;">信息卡片式介绍页 · 蓝绿色点缀 · 网格排版</p>
+  </div>
+</body>
+</html>
