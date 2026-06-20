@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.2, user-scalable=yes">
+  <title>加拿大28 — 简明接入指南</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f5f9fc;
+      color: #1e2a3a;
+      line-height: 1.6;
+      padding: 0 1rem 2rem;
+    }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    /* —— 顶部导航 —— */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0 0.8rem;
+      border-bottom: 1px solid #d2e2ed;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #116466;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c4b5c;
+      transition: color 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a:hover {
+      color: #0d7b7b;
+      border-bottom-color: #0d7b7b;
+    }
+
+    /* —— hero —— */
+    .hero {
+      padding: 3.2rem 0 2.8rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #094b52;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 1.1rem auto 0;
+      font-size: 1.08rem;
+      color: #2f4858;
+    }
+
+    .hero .highlight {
+      background: #d3f0ef;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* —— 快速指引卡片 —— */
+    .quick-guide {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      margin-top: 1.2rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .guide-block {
+      background: white;
+      border-radius: 16px;
+      padding: 1.6rem 1.6rem 1.8rem;
+      box-shadow: 0 4px 12px rgba(0, 40, 50, 0.06);
+      border-left: 5px solid;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .guide-block:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 60, 70, 0.08);
+    }
+
+    .guide-block:nth-child(1) { border-left-color: #2a9d8f; }
+    .guide-block:nth-child(2) { border-left-color: #458b9e; }
+
+    .guide-block h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: #154e5a;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .guide-block ul {
+      list-style: none;
+      padding-left: 0;
+      font-size: 0.95rem;
+      color: #1f3b49;
+    }
+
+    .guide-block li {
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+
+    .guide-block li::before {
+      content: "▹";
+      color: #2a9d8f;
+      font-weight: 600;
+    }
+
+    /* —— 三个场景模块（网格卡片） —— */
+    .scenes-title {
+      margin: 2.8rem 0 0.8rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #094b52;
+      border-left: 6px solid #2a9d8f;
+      padding-left: 1rem;
+    }
+
+    .scenes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+      margin-bottom: 2.6rem;
+    }
+
+    .scene-card {
+      background: white;
+      border-radius: 18px;
+      padding: 1.8rem 1.4rem 1.6rem;
+      box-shadow: 0 3px 12px rgba(0, 50, 60, 0.04);
+      border: 1px solid #e3eff3;
+      transition: all 0.15s ease;
+    }
+
+    .scene-card:hover {
+      background: #f6fcfb;
+      border-color: #9ac7c5;
+      box-shadow: 0 6px 16px rgba(30, 100, 110, 0.06);
+    }
+
+    .scene-card h4 {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #0f5f66;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .scene-card p {
+      font-size: 0.95rem;
+      color: #2d4a57;
+    }
+
+    .scene-card .badge {
+      display: inline-block;
+      background: #cbe9e6;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #115a5a;
+      margin-top: 0.6rem;
+    }
+
+    /* —— 常见说明（紧凑 FAQ 风格） —— */
+    .faq-section {
+      background: #e5f2f1;
+      border-radius: 20px;
+      padding: 1.8rem 2rem;
+      margin: 1.8rem 0 2rem;
+    }
+
+    .faq-section h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #094b52;
+      margin-bottom: 1rem;
+    }
+
+    .faq-item {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #c8dedb;
+    }
+
+    .faq-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 600;
+      color: #103f47;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .faq-q span {
+      background: #2a9d8f;
+      color: white;
+      width: 20px;
+      height: 20px;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .faq-a {
+      margin-left: 30px;
+      color: #1b3d47;
+      font-size: 0.95rem;
+      padding-top: 0.25rem;
+    }
+
+    .faq-a a {
+      color: #0d7b7b;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 500;
+    }
+
+    .faq-a a:hover {
+      color: #06484d;
+    }
+
+    /* —— 脚注 —— */
+    .footer-note {
+      margin-top: 2rem;
+      text-align: center;
+      color: #617b85;
+      font-size: 0.85rem;
+      border-top: 1px solid #d2e2ed;
+      padding-top: 1.5rem;
+    }
+
+    /* —— 响应式 —— */
+    @media (max-width: 800px) {
+      .hero h1 { font-size: 1.8rem; }
+      .quick-guide { grid-template-columns: 1fr; gap: 1.2rem; }
+      .scenes-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+      .nav-links { gap: 1.2rem; font-size: 0.9rem; }
+      .faq-section { padding: 1.4rem 1.2rem; }
+    }
+
+    @media (max-width: 500px) {
+      .hero { padding: 2rem 0; }
+      .hero p { font-size: 1rem; }
+      .guide-block { padding: 1.2rem; }
+      .scene-card { padding: 1.2rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 导航 -->
+  <nav class="nav">
+    <div class="nav-brand">指南·28</div>
+    <div class="nav-links">
+      <a href="#guide">快速入门</a>
+      <a href="#scenes">适用场景</a>
+      <a href="#faq">常见说明</a>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <section class="hero">
+    <h1>加拿大28 · 简明接入</h1>
+    <p>
+      从基础认知到流畅访问，<span class="highlight">省去冗余环节</span>。  
+      本页针对 <a href="https://site-28.com" style="color:#0d7b7b;text-decoration:underline;text-underline-offset:2px;font-weight:500;">加拿大28</a> 站点的结构特点，整理出最直接的导航方式与使用提醒，帮助你快速建立操作脉络。
+    </p>
+  </section>
+
+  <!-- 快速指引卡片 (两个) -->
+  <div class="quick-guide" id="guide">
+    <div class="guide-block">
+      <h3>📌 访问准备</h3>
+      <ul>
+        <li>确保网络环境稳定，建议关闭代理冲突规则</li>
+        <li>直接使用浏览器打开 <a href="https://site-28.com" style="color:#0d7b7b;text-decoration:underline;text-underline-offset:2px;">加拿大28</a> 主页</li>
+        <li>如遇加载延迟，可尝试刷新或切换线路</li>
+        <li>无需注册即可浏览基础内容</li>
+      </ul>
+    </div>
+    <div class="guide-block">
+      <h3>⚙️ 浏览要点</h3>
+      <ul>
+        <li>页面分为数据区与功能区，左右结构清晰</li>
+        <li>关键更新位于版面中央信息流</li>
+        <li>遇到异常显示时，可核对浏览器版本</li>
+        <li>善用页面内搜索定位具体内容</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 三个场景模块 -->
+  <h2 class="scenes-title" id="scenes">常见使用场景</h2>
+  <div class="scenes-grid">
+    <div class="scene-card">
+      <h4>📊 快速查阅动态</h4>
+      <p>适合每天短时间打开的轻量用户。直接访问 <a href="https://site-28.com" style="color:#0d7b7b;text-decoration:underline;text-underline-offset:2px;">加拿大28</a> 首页，最新数据一目了然，无需深挖菜单。</p>
+      <span class="badge">耗时 ≈ 1 分钟</span>
+    </div>
+    <div class="scene-card">
+      <h4>📋 对照参考</h4>
+      <p>多窗口并行时，将页面作为信息基准。固定标签页，随时切回对比趋势与变化，非常适合做记录或复盘。</p>
+      <span class="badge">适用：PC / 平板</span>
+    </div>
+    <div class="scene-card">
+      <h4>📱 移动端随身</h4>
+      <p>手机浏览器自适应良好，核心模块保留完整。即使户外或通勤，也能快速获取要点，无需额外应用。</p>
+      <span class="badge">适配 iOS / Android</span>
+    </div>
+  </div>
+
+  <!-- 常见说明 (FAQ 摘要) -->
+  <div class="faq-section" id="faq">
+    <h2>❓ 常见说明 · 阅读提醒</h2>
+    <div class="faq-item">
+      <div class="faq-q"><span>1</span> 页面打不开或响应慢？</div>
+      <div class="faq-a">先检查本地网络与 DNS 设置，部分区域可能需要更换 DNS。也可以稍后再试，或尝试与 <a href="https://site-28.com">加拿大28</a> 直连。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>2</span> 是否需要安装插件？</div>
+      <div class="faq-a">不需要。站点基于标准 Web 构建，主流浏览器均可直接加载，无需额外扩展或模拟器。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>3</span> 数据展示是否有延迟？</div>
+      <div class="faq-a">页面数据与后端保持同步，但在网络波动时可能存在秒级滞后。关键节点建议以页面标注时间为准。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q"><span>4</span> 移动端布局是否完整？</div>
+      <div class="faq-a">是的。响应式设计覆盖手机与平板，功能模块与桌面版基本一致，只是部分列表转为纵向排列。</div>
+    </div>
+  </div>
+
+  <!-- 脚注 -->
+  <div class="footer-note">
+    <p>内容参考与快速入口 · <a href="https://site-28.com" style="color:#0d7b7b;text-decoration:underline;text-underline-offset:2px;">加拿大28</a>  · 请基于实际页面体验操作</p>
+    <p style="margin-top:0.3rem; opacity:0.7;">— 保持简洁，专注信息获取 —</p>
+  </div>
+
+</div>
+</body>
+</html>
